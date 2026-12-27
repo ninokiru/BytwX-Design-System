@@ -2,6 +2,7 @@ import QtQuick as Q
 import QtQuick.Controls as C
 import BytwX.Core
 import BytwX.Primitives
+import BytwX.Controls
 
 // Gallery shell: sidebar navigation + page loader (M2.11).
 // Uses QtQuick.Controls for gallery chrome only — specimens are pure BytwX.
@@ -13,7 +14,8 @@ C.ApplicationWindow {
         { "title": "Typography", "source": Qt.resolvedUrl("TypographyPage.qml") },
         { "title": "Spacing", "source": Qt.resolvedUrl("SpacingPage.qml") },
         { "title": "Primitives", "source": Qt.resolvedUrl("PrimitivesPage.qml") },
-        { "title": "Icons", "source": Qt.resolvedUrl("IconsPage.qml") }
+        { "title": "Icons", "source": Qt.resolvedUrl("IconsPage.qml") },
+        { "title": "Controls", "source": Qt.resolvedUrl("ControlsPage.qml") }
     ]
 
     id: galleryRoot

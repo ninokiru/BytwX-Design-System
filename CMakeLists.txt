@@ -40,6 +40,22 @@ qt_add_qml_module(bytwx-primitives
 target_link_libraries(bytwx-primitives PUBLIC bytwx-coreplugin)
 
 # ---------------------------------------------------------------------------
+# BytwX.Controls — core controls. Phase-2/M2.7 (M2.3 milestone).
+# ---------------------------------------------------------------------------
+qt_add_library(bytwx-controls STATIC)
+qt_add_qml_module(bytwx-controls
+    URI BytwX.Controls
+    VERSION 1.0
+    QML_FILES
+        src/Controls/Button.qml
+        src/Controls/Switch.qml
+        src/Controls/Checkbox.qml
+        src/Controls/TextField.qml
+        src/Controls/Slider.qml
+)
+target_link_libraries(bytwx-controls PUBLIC bytwx-primitivesplugin)
+
+# ---------------------------------------------------------------------------
 # bytwx-gallery — component gallery (dev tool, not shipped). Phase-2/M2.11.
 # ---------------------------------------------------------------------------
 qt_add_executable(bytwx-gallery
@@ -55,10 +71,12 @@ qt_add_qml_module(bytwx-gallery
         gallery/SpacingPage.qml
         gallery/PrimitivesPage.qml
         gallery/IconsPage.qml
+        gallery/ControlsPage.qml
 )
 target_link_libraries(bytwx-gallery PRIVATE
     Qt6::Quick
     Qt6::QuickControls2
     bytwx-coreplugin
     bytwx-primitivesplugin
+    bytwx-controlsplugin
 )
