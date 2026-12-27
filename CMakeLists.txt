@@ -4,10 +4,13 @@ project(BytwXDesignSystem VERSION 0.1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Qml Quick)
+find_package(Qt6 REQUIRED COMPONENTS Qml Quick QuickControls2 QuickEffects)
 
 qt_standard_project_setup()
 
+# ---------------------------------------------------------------------------
+# BytwX.Core — design tokens (Theme singleton). Phase-2/M2.2–M2.4.
+# ---------------------------------------------------------------------------
 qt_add_library(bytwx-core STATIC)
 set_source_files_properties(src/Core/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 qt_add_qml_module(bytwx-core
@@ -15,4 +18,47 @@ qt_add_qml_module(bytwx-core
     VERSION 1.0
     QML_FILES
         src/Core/Theme.qml
+)
+
+# ---------------------------------------------------------------------------
+# BytwX.Primitives — Text, Icon, Divider, Surface. Phase-2/M2.7.
+# ---------------------------------------------------------------------------
+file(GLOB DESIGN_ICONS CONFIGURE_DEPENDS icons/src/*.svg)
+
+qt_add_library(bytwx-primitives STATIC)
+qt_add_qml_module(bytwx-primitives
+    URI BytwX.Primitives
+    VERSION 1.0
+    QML_FILES
+        src/Primitives/Text.qml
+        src/Primitives/Icon.qml
+        src/Primitives/Divider.qml
+        src/Primitives/Surface.qml
+    RESOURCES
+        ${DESIGN_ICONS}
+)
+target_link_libraries(bytwx-primitives PUBLIC bytwx-coreplugin)
+
+# ---------------------------------------------------------------------------
+# bytwx-gallery — component gallery (dev tool, not shipped). Phase-2/M2.11.
+# ---------------------------------------------------------------------------
+qt_add_executable(bytwx-gallery
+    gallery/main.cpp
+)
+qt_add_qml_module(bytwx-gallery
+    URI BytwX.Gallery
+    VERSION 1.0
+    QML_FILES
+        gallery/Gallery.qml
+        gallery/ColorsPage.qml
+        gallery/TypographyPage.qml
+        gallery/SpacingPage.qml
+        gallery/PrimitivesPage.qml
+        gallery/IconsPage.qml
+)
+target_link_libraries(bytwx-gallery PRIVATE
+    Qt6::Quick
+    Qt6::QuickControls2
+    bytwx-coreplugin
+    bytwx-primitivesplugin
 )
