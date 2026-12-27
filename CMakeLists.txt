@@ -8,6 +8,8 @@ find_package(Qt6 REQUIRED COMPONENTS Qml Quick QuickControls2 QuickEffects)
 
 qt_standard_project_setup()
 
+option(BYTWX_BUILD_GALLERY "Build the bytwx-gallery dev preview app" ON)
+
 # ---------------------------------------------------------------------------
 # BytwX.Core — design tokens (Theme singleton). Phase-2/M2.2–M2.4.
 # ---------------------------------------------------------------------------
@@ -55,12 +57,14 @@ qt_add_qml_module(bytwx-controls
         src/Controls/Dialog.qml
         src/Controls/Menu.qml
         src/Controls/Popover.qml
+        src/Controls/SearchField.qml
 )
 target_link_libraries(bytwx-controls PUBLIC bytwx-primitivesplugin)
 
 # ---------------------------------------------------------------------------
 # bytwx-gallery — component gallery (dev tool, not shipped). Phase-2/M2.11.
 # ---------------------------------------------------------------------------
+if(BYTWX_BUILD_GALLERY)
 qt_add_executable(bytwx-gallery
     gallery/main.cpp
 )
@@ -84,3 +88,4 @@ target_link_libraries(bytwx-gallery PRIVATE
     bytwx-primitivesplugin
     bytwx-controlsplugin
 )
+endif()
