@@ -59,7 +59,7 @@ Q.Column {
                     Text {
                         variant: "label"
                         text: swatch.modelData
-                        color: Theme.dark ? Theme.textPrimary : "#FFFFFF"
+                        color: Theme.textPrimary
                     }
                 }
             }
