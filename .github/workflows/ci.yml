@@ -39,7 +39,8 @@ jobs:
 
       - name: Show build errors
         if: failure()
-        run: grep -iE "error|ninja: build stopped" build.log | head -40 | sed 's/^/::error::/' || echo "::error::no error lines matched"
+        run: |
+          grep -iE "error|build stopped" build.log | head -40 | sed 's/^/::error::/' || echo "::error::no error lines matched"
 
       # qmllint baseline: non-blocking until the module set stabilizes (M2.2),
       # then flipped to strict per BUILD.md §3.
