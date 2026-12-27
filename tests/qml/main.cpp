@@ -1,6 +1,16 @@
 // Runtime test harness: runs Qt Quick Test TestCase files from tests/qml
-// against the statically linked BytwX QML modules (imports resolve like the
-// gallery). CI runs it with QT_QPA_PLATFORM=offscreen.
+// against the statically linked BytwX QML modules. CI runs it with the
+// offscreen platform.
 #include <QtQuickTest/QtQuickTest>
 
-QUICK_TEST_MAIN(bytwx-ui-tests)
+#include "../../src/Core/bxfonts.h"
+
+class Setup : public QObject {
+    Q_OBJECT
+public:
+    Setup() { BytwX::loadBundledFonts(); }
+};
+
+QUICK_TEST_MAIN_WITH_SETUP(bytwx-ui-tests, Setup)
+
+#include "main.moc"

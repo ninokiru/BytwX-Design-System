@@ -15,7 +15,9 @@ C.ApplicationWindow {
         { "title": "Primitives", "source": Qt.resolvedUrl("PrimitivesPage.qml") },
         { "title": "Icons", "source": Qt.resolvedUrl("IconsPage.qml") },
         { "title": "Controls", "source": Qt.resolvedUrl("ControlsPage.qml") },
-        { "title": "Overlays", "source": Qt.resolvedUrl("OverlaysPage.qml") }
+        { "title": "Overlays", "source": Qt.resolvedUrl("OverlaysPage.qml") },
+        { "title": "Navigation", "source": Qt.resolvedUrl("NavigationPage.qml") },
+        { "title": "Themes", "source": Qt.resolvedUrl("ThemesPage.qml") }
     ]
 
     id: galleryRoot
@@ -61,8 +63,8 @@ C.ApplicationWindow {
                 }
                 Q.Item { width: 1; height: Theme.space4 }
                 C.Button {
-                    text: Theme.dark ? "Switch to Light" : "Switch to Dark"
-                    onClicked: Theme.dark = !Theme.dark
+                    text: Theme.mode === "light" ? "Switch to Dark" : "Switch to Light"
+                    onClicked: Theme.mode = (Theme.mode === "light" ? "dark" : "light")
                 }
             }
         }

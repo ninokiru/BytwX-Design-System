@@ -75,4 +75,91 @@ Q.Column {
         to: 100
         value: 60
     }
+
+    Text { variant: "heading2"; text: "Radio (auto-exclusive)" }
+    Q.Column {
+        spacing: 0
+        Radio { text: "Wireless"; checked: true }
+        Radio { text: "Wired" }
+        Radio { text: "Off" }
+    }
+
+    Text { variant: "heading2"; text: "Dropdown" }
+    Dropdown {
+        textRole: "label"
+        model: [
+            { label: "Automatic", value: "auto" },
+            { label: "Balanced", value: "balanced" },
+            { label: "Performance", value: "performance" },
+            { label: "Power saver", value: "saver" }
+        ]
+        currentIndex: 0
+    }
+
+    Text { variant: "heading2"; text: "Card & Group" }
+    Q.Row {
+        spacing: Theme.space4
+        Card {
+            width: 240
+            title: "Card title"
+            Text {
+                variant: "body"
+                text: "Bordered surface with header and content slots."
+                color: Theme.textSecondary
+                wrapMode: Q.Text.WordWrap
+                width: parent.width
+            }
+        }
+        Group {
+            width: 240
+            title: "GROUP LABEL"
+            Text {
+                variant: "body"
+                text: "Sunken surface for settings sections."
+                color: Theme.textSecondary
+                wrapMode: Q.Text.WordWrap
+                width: parent.width
+            }
+        }
+    }
+
+    Text { variant: "heading2"; text: "Progress & Loading" }
+    Q.Column {
+        spacing: Theme.space3
+        Progress { width: 320; value: 0.7 }
+        Progress { width: 320; indeterminate: true }
+        L.RowLayout {
+            spacing: Theme.space3
+            Loading { size: 24 }
+            Text { variant: "body"; text: "Working…"; color: Theme.textSecondary }
+        }
+    }
+
+    Text { variant: "heading2"; text: "Toast & Banner" }
+    Q.Column {
+        spacing: Theme.space3
+        L.RowLayout {
+            spacing: Theme.space3
+            Button {
+                text: "Show toast"
+                onClicked: galleryToast.show("File saved to Documents", "Open")
+            }
+            Button {
+                text: "Show OSD"
+                onClicked: galleryOsd.show("set-sound", 0.7)
+            }
+        }
+        Banner { width: 420; kind: "info"; message: "Updates available — restart to apply." }
+        Banner { width: 420; kind: "warning"; message: "Battery below 15%." }
+        Banner { width: 420; kind: "error"; message: "Update failed — checksum mismatch."; dismissible: false }
+    }
+
+    Toast {
+        id: galleryToast
+        anchors.centerIn: parent
+    }
+
+    OSD {
+        id: galleryOsd
+    }
 }

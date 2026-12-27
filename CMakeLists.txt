@@ -9,6 +9,25 @@ find_package(Qt6 REQUIRED COMPONENTS Qml Quick QuickControls2 QuickEffects Quick
 qt_standard_project_setup()
 
 option(BYTWX_BUILD_GALLERY "Build the bytwx-gallery dev preview app" ON)
+option(BYTWX_BUILD_TESTS "Build runtime UI tests" ON)
+
+# ---------------------------------------------------------------------------
+# bytwx-fonts — bundled font registration (M2.3).
+# ---------------------------------------------------------------------------
+qt_add_library(bytwx-fonts STATIC
+    src/Core/bxfonts.cpp
+    src/Core/bxfonts.h
+)
+qt_add_resources(bytwx-fonts "fonts"
+    PREFIX "/fonts"
+    FILES
+        assets/fonts/Inter-Variable.ttf
+        assets/fonts/Inter-Italic-Variable.ttf
+        assets/fonts/JetBrainsMono-Variable.ttf
+        assets/fonts/LICENSE-OFL.txt
+)
+target_link_libraries(bytwx-fonts PUBLIC Qt6::Gui)
+target_include_directories(bytwx-fonts PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src/Core)
 
 # ---------------------------------------------------------------------------
 # BytwX.Core — design tokens (Theme singleton). Phase-2/M2.2–M2.4.
@@ -21,6 +40,7 @@ qt_add_qml_module(bytwx-core
     QML_FILES
         src/Core/Theme.qml
 )
+target_link_libraries(bytwx-core PUBLIC bytwx-fonts)
 
 # ---------------------------------------------------------------------------
 # BytwX.Primitives — Text, Icon, Divider, Surface. Phase-2/M2.7.
@@ -58,8 +78,31 @@ qt_add_qml_module(bytwx-controls
         src/Controls/Menu.qml
         src/Controls/Popover.qml
         src/Controls/SearchField.qml
+        src/Controls/Radio.qml
+        src/Controls/Dropdown.qml
+        src/Controls/Tab.qml
+        src/Controls/Card.qml
+        src/Controls/Group.qml
+        src/Controls/Progress.qml
+        src/Controls/Loading.qml
+        src/Controls/Toast.qml
+        src/Controls/Banner.qml
+        src/Controls/OSD.qml
 )
 target_link_libraries(bytwx-controls PUBLIC bytwx-primitivesplugin)
+
+# ---------------------------------------------------------------------------
+# BytwX.Layout — navigation containers. Phase-2/M2.7.
+# ---------------------------------------------------------------------------
+qt_add_library(bytwx-layout STATIC)
+qt_add_qml_module(bytwx-layout
+    URI BytwX.Layout
+    VERSION 1.0
+    QML_FILES
+        src/Layout/Sidebar.qml
+        src/Layout/NavigationBar.qml
+)
+target_link_libraries(bytwx-layout PUBLIC bytwx-controlsplugin)
 
 # ---------------------------------------------------------------------------
 # bytwx-gallery — component gallery (dev tool, not shipped). Phase-2/M2.11.
@@ -87,6 +130,8 @@ target_link_libraries(bytwx-gallery PRIVATE
     bytwx-coreplugin
     bytwx-primitivesplugin
     bytwx-controlsplugin
+    bytwx-layoutplugin
+    bytwx-fonts
 )
 endif()
 
@@ -102,6 +147,8 @@ target_link_libraries(bytwx-ui-tests PRIVATE
     bytwx-coreplugin
     bytwx-primitivesplugin
     bytwx-controlsplugin
+    bytwx-layoutplugin
+    bytwx-fonts
 )
 add_test(
     NAME bytwx-ui-tests
@@ -110,4 +157,7 @@ add_test(
         -platform offscreen
         -o ${CMAKE_CURRENT_BINARY_DIR}/uitest-results.xml,xml
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+)
+set_tests_properties(bytwx-ui-tests PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
 )

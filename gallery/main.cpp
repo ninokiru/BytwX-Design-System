@@ -3,8 +3,11 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 
+#include "../src/Core/bxfonts.h"
+
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
+    BytwX::loadBundledFonts();
     QQmlApplicationEngine engine;
     QObject::connect(
         &engine, &QQmlApplicationEngine::objectCreationFailed, &app,
