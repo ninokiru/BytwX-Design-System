@@ -52,6 +52,9 @@ qt_add_qml_module(bytwx-controls
         src/Controls/Checkbox.qml
         src/Controls/TextField.qml
         src/Controls/Slider.qml
+        src/Controls/Dialog.qml
+        src/Controls/Menu.qml
+        src/Controls/Popover.qml
 )
 target_link_libraries(bytwx-controls PUBLIC bytwx-primitivesplugin)
 
@@ -72,6 +75,7 @@ qt_add_qml_module(bytwx-gallery
         gallery/PrimitivesPage.qml
         gallery/IconsPage.qml
         gallery/ControlsPage.qml
+        gallery/OverlaysPage.qml
 )
 target_link_libraries(bytwx-gallery PRIVATE
     Qt6::Quick

@@ -15,7 +15,8 @@ C.ApplicationWindow {
         { "title": "Spacing", "source": Qt.resolvedUrl("SpacingPage.qml") },
         { "title": "Primitives", "source": Qt.resolvedUrl("PrimitivesPage.qml") },
         { "title": "Icons", "source": Qt.resolvedUrl("IconsPage.qml") },
-        { "title": "Controls", "source": Qt.resolvedUrl("ControlsPage.qml") }
+        { "title": "Controls", "source": Qt.resolvedUrl("ControlsPage.qml") },
+        { "title": "Overlays", "source": Qt.resolvedUrl("OverlaysPage.qml") }
     ]
 
     id: galleryRoot
