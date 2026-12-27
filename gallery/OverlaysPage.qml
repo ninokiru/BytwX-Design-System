@@ -75,12 +75,7 @@ Q.Column {
     Button {
         id: popoverButton
         text: "Open popover"
-        onClicked: {
-            // Anchor above the invoking button (M2.5 §5).
-            popover.x = popoverButton.x
-            popover.y = popoverButton.y - popover.height - Theme.space2
-            popover.open()
-        }
+        onClicked: popover.openAbove(popoverButton)
     }
 
     Popover {

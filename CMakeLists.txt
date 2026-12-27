@@ -4,7 +4,7 @@ project(BytwXDesignSystem VERSION 0.1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Qml Quick QuickControls2 QuickEffects)
+find_package(Qt6 REQUIRED COMPONENTS Qml Quick QuickControls2 QuickEffects QuickTest)
 
 qt_standard_project_setup()
 
@@ -89,3 +89,25 @@ target_link_libraries(bytwx-gallery PRIVATE
     bytwx-controlsplugin
 )
 endif()
+
+# ---------------------------------------------------------------------------
+# Runtime UI tests (Qt Quick Test). TESTING.md — UI level.
+# ---------------------------------------------------------------------------
+enable_testing()
+qt_add_executable(bytwx-ui-tests tests/qml/main.cpp)
+target_link_libraries(bytwx-ui-tests PRIVATE
+    Qt6::Quick
+    Qt6::QuickControls2
+    Qt6::QuickTest
+    bytwx-coreplugin
+    bytwx-primitivesplugin
+    bytwx-controlsplugin
+)
+add_test(
+    NAME bytwx-ui-tests
+    COMMAND bytwx-ui-tests
+        -input ${CMAKE_CURRENT_SOURCE_DIR}/tests/qml
+        -platform offscreen
+        -o ${CMAKE_CURRENT_BINARY_DIR}/uitest-results.xml,xml
+    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+)

@@ -7,7 +7,6 @@ import BytwX.Controls
 // Gallery shell: sidebar navigation + page loader (M2.11).
 // Uses QtQuick.Controls for gallery chrome only — specimens are pure BytwX.
 C.ApplicationWindow {
-    id: window
 
     readonly property var pages: [
         { "title": "Colors", "source": Qt.resolvedUrl("ColorsPage.qml") },
@@ -51,7 +50,7 @@ C.ApplicationWindow {
                 }
                 Q.Item { width: 1; height: Theme.space2 }
                 Repeater {
-                    model: window.pages
+                    model: galleryRoot.pages
                     delegate: C.Button {
                         required property var modelData
                         required property int index
@@ -83,7 +82,7 @@ C.ApplicationWindow {
                     x: Theme.space6
                     y: Theme.space6
                     width: flick.width - Theme.space12
-                    source: window.pages[0].source
+                    source: galleryRoot.pages[0].source
                 }
             }
             C.ScrollBar.vertical: C.ScrollBar {}

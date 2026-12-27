@@ -21,20 +21,21 @@ C.Menu {
         required property var modelData
         required property int index
 
-        height: modelData.separator ? 1 : 32
-        visible: modelData.separator || (modelData.enabled !== false)
-        enabled: modelData.enabled !== false
+        height: modelData.separator ? 9 : 32
+        // Disabled items stay visible with a dimmed state (M2.7 rule 3:
+        // every control exposes all four states).
+        enabled: modelData.separator ? true : (modelData.enabled !== false)
+        opacity: enabled ? 1.0 : 0.4
 
         font.family: Theme.fontFamily
         font.pixelSize: Theme.sizeBody
+        leftPadding: Theme.space2
+        rightPadding: Theme.space2
 
         background: Q.Rectangle {
             radius: Theme.radiusSm
-            color: item.modelData.separator
-                   ? "transparent"
-                   : (item.hovered || item.highlighted
-                      ? Theme.interactiveHover : "transparent")
-            opacity: item.enabled ? 1.0 : 0.4
+            color: item.hovered && item.enabled && !item.modelData.separator
+                   ? Theme.interactiveHover : "transparent"
 
             Divider {
                 anchors.centerIn: parent
@@ -45,7 +46,6 @@ C.Menu {
 
         contentItem: Q.Row {
             spacing: Theme.space2
-            leftPadding: Theme.space2
 
             Icon {
                 visible: item.modelData.iconName !== undefined

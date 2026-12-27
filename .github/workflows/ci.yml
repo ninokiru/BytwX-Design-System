@@ -37,6 +37,13 @@ jobs:
       - name: Build
         run: cmake --build build 2>&1 | tee build.log
 
+      - name: Runtime UI tests (offscreen)
+        run: ctest --test-dir build --output-on-failure 2>&1 | tee uitest.log
+
+      - name: Show UI test failures
+        if: failure()
+        run: grep -B2 -A8 "FAIL!|Totals" uitest.log | head -80 | sed 's/^/::error::/' || echo "::error::no matches"
+
       - name: Show build errors
         if: failure()
         run: |
