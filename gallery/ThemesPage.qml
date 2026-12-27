@@ -108,6 +108,6 @@ Q.Column {
     Text {
         variant: "caption"
         color: Theme.textSecondary
-        text: "Hosts bind these to org.bytwx.Settings keys theme.* (M2.9 §4). Contrast is verified in runtime tests."
+        text: "Persisted via org.bytwx.Settings (theme.*) · contrast verified in tests"
     }
 }

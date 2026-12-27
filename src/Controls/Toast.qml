@@ -12,7 +12,6 @@ C.Popup {
     property alias message: messageText.text
     property string actionLabel: ""
     property int timeoutMs: 5000
-    readonly property bool actionTriggered: false
 
     signal actionClicked()
 
@@ -39,7 +38,8 @@ C.Popup {
             color: Theme.textPrimary
             wrapMode: Q.Text.WrapAnywhere
             verticalAlignment: Q.Text.AlignVCenter
-            Layout.maximumWidth: 380
+            maximumLineCount: 2
+            elide: Q.Text.ElideRight
             leftPadding: Theme.space4
             topPadding: Theme.space3
             bottomPadding: Theme.space3
