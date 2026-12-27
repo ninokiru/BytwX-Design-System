@@ -35,7 +35,11 @@ jobs:
         run: grep -iE "CMake Error|Error:" configure.log | sed 's/^/::error::/' || echo "::error::no error lines matched"
 
       - name: Build
-        run: cmake --build build
+        run: cmake --build build 2>&1 | tee build.log
+
+      - name: Show build errors
+        if: failure()
+        run: grep -iE "error|ninja: build stopped" build.log | head -40 | sed 's/^/::error::/' || echo "::error::no error lines matched"
 
       # qmllint baseline: non-blocking until the module set stabilizes (M2.2),
       # then flipped to strict per BUILD.md §3.
