@@ -37,6 +37,7 @@ set_source_files_properties(src/Core/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE 
 qt_add_qml_module(bytwx-core
     URI BytwX.Core
     VERSION 1.0
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/qml/BytwX/Core
     QML_FILES
         src/Core/Theme.qml
 )
@@ -51,6 +52,7 @@ qt_add_library(bytwx-primitives STATIC)
 qt_add_qml_module(bytwx-primitives
     URI BytwX.Primitives
     VERSION 1.0
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/qml/BytwX/Primitives
     QML_FILES
         src/Primitives/Text.qml
         src/Primitives/Icon.qml
@@ -68,6 +70,7 @@ qt_add_library(bytwx-controls STATIC)
 qt_add_qml_module(bytwx-controls
     URI BytwX.Controls
     VERSION 1.0
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/qml/BytwX/Controls
     QML_FILES
         src/Controls/Button.qml
         src/Controls/Switch.qml
@@ -98,6 +101,7 @@ qt_add_library(bytwx-layout STATIC)
 qt_add_qml_module(bytwx-layout
     URI BytwX.Layout
     VERSION 1.0
+    OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/qml/BytwX/Layout
     QML_FILES
         src/Layout/Sidebar.qml
         src/Layout/NavigationBar.qml
