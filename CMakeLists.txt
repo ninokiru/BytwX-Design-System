@@ -46,7 +46,7 @@ target_link_libraries(bytwx-core PUBLIC bytwx-fonts)
 # ---------------------------------------------------------------------------
 # BytwX.Primitives — Text, Icon, Divider, Surface. Phase-2/M2.7.
 # ---------------------------------------------------------------------------
-file(GLOB DESIGN_ICONS CONFIGURE_DEPENDS icons/src/*.svg)
+file(GLOB DESIGN_ICONS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS icons/src/*.svg)
 
 qt_add_library(bytwx-primitives STATIC)
 qt_add_qml_module(bytwx-primitives

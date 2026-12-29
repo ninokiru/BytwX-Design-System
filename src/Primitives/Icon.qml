@@ -21,7 +21,7 @@ Q.Item {
         id: image
         anchors.fill: parent
         source: root.name !== ""
-                ? Qt.resolvedUrl("icons/" + root.name + ".svg") : ""
+                ? Qt.resolvedUrl("icons/src/" + root.name + ".svg") : ""
         sourceSize: Qt.size(root.size * 2, root.size * 2)
         fillMode: Q.Image.PreserveAspectFit
         asynchronous: true
