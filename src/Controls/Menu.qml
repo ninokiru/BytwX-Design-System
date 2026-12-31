@@ -63,7 +63,7 @@ C.Menu {
         }
     }
 
-    contentItem: C.ListView {
+    contentItem: Q.ListView {
         implicitHeight: contentHeight
         model: root.contentModel
         interactive: root.count > 8

@@ -11,7 +11,10 @@ Q.Item {
     // Icon id per M2.6 naming, e.g. "nav-close", "st-success".
     property string name: ""
     property int size: 24
-    property color color: Theme.textPrimary
+    // Declared via alias: a property literally named `color` of type `color`
+    // is rejected by the Qt 6.10 QML compiler ("color is not a type").
+    property color iconColor: Theme.textPrimary
+    property alias color: root.iconColor
 
     width: size
     height: size
@@ -30,7 +33,7 @@ Q.Item {
     FX.MultiEffect {
         anchors.fill: parent
         source: image
-        colorizationColor: root.color
+        colorizationColor: root.iconColor
         colorization: 1.0
     }
 }
