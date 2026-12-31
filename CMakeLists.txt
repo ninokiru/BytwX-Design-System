@@ -159,7 +159,6 @@ add_test(
     COMMAND bytwx-ui-tests
         -input ${CMAKE_CURRENT_SOURCE_DIR}/tests/qml
         -platform offscreen
-        -o ${CMAKE_CURRENT_BINARY_DIR}/uitest-results.xml,xml
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
 )
 set_tests_properties(bytwx-ui-tests PROPERTIES
