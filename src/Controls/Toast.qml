@@ -61,7 +61,7 @@ C.Popup {
             size: 16
             color: Theme.textSecondary
             anchors.verticalCenter: parent.verticalCenter
-            rightPadding: Theme.space4
+            anchors.rightMargin: Theme.space4
 
             Q.MouseArea {
                 anchors.fill: parent
