@@ -35,7 +35,7 @@ Q.Rectangle {
     }
 
     // Dark theme deepens shadows (M2.5 §3).
-    readonly property color darkShadowColor: Theme.dark
+    readonly property Q.color darkShadowColor: Theme.dark
         ? Qt.rgba(0, 0, 0, 0.30 + root.elevation * 0.06)
         : Qt.rgba(0, 0, 0, 0.24 + root.elevation * 0.06)
 }
