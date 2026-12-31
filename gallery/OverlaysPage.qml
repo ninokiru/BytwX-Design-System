@@ -14,7 +14,7 @@ Q.Column {
     Text { variant: "heading1"; text: "Overlays" }
 
     Text { variant: "heading2"; text: "Dialog" }
-    L.Row {
+    Q.Row {
         spacing: Theme.space3
         Button {
             text: "Confirm dialog"
