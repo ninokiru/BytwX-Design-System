@@ -35,41 +35,44 @@ C.Dialog {
 
     footer: L.RowLayout {
         spacing: Theme.space3
-        padding: root.padding
+        leftPadding: root.padding
+        rightPadding: root.padding
+        topPadding: root.padding
+        bottomPadding: root.padding
 
         Q.Item { L.Layout.fillWidth: true }
 
-        C.Button {
+        Button {
             visible: root.standardButtons & C.Dialog.Ok
             text: qsTr("OK")
             kind: root.destructiveButton === "Ok" ? "destructive" : "filled"
             onClicked: root.click(C.Dialog.Ok)
         }
-        C.Button {
+        Button {
             visible: root.standardButtons & C.Dialog.Yes
             text: qsTr("Yes")
             kind: root.destructiveButton === "Yes" ? "destructive" : "filled"
             onClicked: root.click(C.Dialog.Yes)
         }
-        C.Button {
+        Button {
             visible: root.standardButtons & C.Dialog.Apply
             text: qsTr("Apply")
             kind: root.destructiveButton === "Apply" ? "destructive" : "outlined"
             onClicked: root.click(C.Dialog.Apply)
         }
-        C.Button {
+        Button {
             visible: root.standardButtons & C.Dialog.No
             text: qsTr("No")
             kind: "outlined"
             onClicked: root.click(C.Dialog.No)
         }
-        C.Button {
+        Button {
             visible: root.standardButtons & C.Dialog.Cancel
             text: qsTr("Cancel")
             kind: "outlined"
             onClicked: root.click(C.Dialog.Cancel)
         }
-        C.Button {
+        Button {
             visible: root.standardButtons & C.Dialog.Close
             text: qsTr("Close")
             kind: "outlined"

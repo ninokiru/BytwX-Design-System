@@ -45,7 +45,7 @@ C.Popup {
             bottomPadding: Theme.space3
         }
 
-        C.Button {
+        Button {
             visible: root.actionLabel !== ""
             text: root.actionLabel
             kind: "ghost"
