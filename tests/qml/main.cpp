@@ -5,13 +5,6 @@
 
 #include "../../src/Core/bxfonts.h"
 
-// Import static QML plugins so their types are registered.
-Q_IMPORT_PLUGIN(bytwx_coreplugin)
-Q_IMPORT_PLUGIN(bytwx_primitivesplugin)
-Q_IMPORT_PLUGIN(bytwx_controlsplugin)
-Q_IMPORT_PLUGIN(bytwx_layoutplugin)
-Q_IMPORT_PLUGIN(bytwx_fonts)
-
 class Setup : public QObject {
     Q_OBJECT
 public:
