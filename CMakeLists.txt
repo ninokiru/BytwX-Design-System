@@ -62,7 +62,6 @@ qt_add_qml_module(bytwx-primitives
         ${DESIGN_ICONS}
 )
 target_link_libraries(bytwx-primitives PUBLIC bytwx-coreplugin)
-
 # ---------------------------------------------------------------------------
 # BytwX.Controls — core controls. Phase-2/M2.7 (M2.3 milestone).
 # ---------------------------------------------------------------------------

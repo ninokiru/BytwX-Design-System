@@ -13,7 +13,8 @@ Q.Item {
     property int size: 24
     // Declared via alias: a property literally named `color` of type `color`
     // is rejected by the Qt 6.10 QML compiler ("color is not a type").
-    property color iconColor: Theme.textPrimary
+    // Use Q.color since QtQuick is imported as Q.
+    property Q.color iconColor: Theme.textPrimary
     property alias color: root.iconColor
 
     width: size
