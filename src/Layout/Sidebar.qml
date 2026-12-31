@@ -92,6 +92,6 @@ C.Control {
             }
         }
 
-        ScrollBar.vertical: C.ScrollBar {}
+        Q.ScrollBar.vertical: C.ScrollBar {}
     }
 }

@@ -22,7 +22,7 @@ C.CheckBox {
         border.color: root.hovered ? Theme.borderStrong : Theme.border
         opacity: root.enabled ? 1.0 : 0.4
 
-        Canvas {
+        Q.Canvas {
             anchors.fill: parent
             visible: root.checked
             onPaint: {

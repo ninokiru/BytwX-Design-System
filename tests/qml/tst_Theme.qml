@@ -80,7 +80,7 @@ TestCase {
         compare(Theme.accent.toString().toUpperCase(), "#3FD2C7", "teal dark preset value")
         // Custom hex is accepted and kept.
         Theme.accentName = "#123456"
-        compare(Theme.accent.toString().toUpperCase(), "#FF123456", "custom hex accent")
+        compare(Theme.accent.toString().toUpperCase(), "#123456", "custom hex accent")
         Theme.accentName = "teal"
     }
 

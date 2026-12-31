@@ -19,7 +19,7 @@ Q.Item {
         height: parent.size
         rotation: 0
 
-        Canvas {
+        Q.Canvas {
             id: arc
             anchors.fill: parent
             onPaint: {

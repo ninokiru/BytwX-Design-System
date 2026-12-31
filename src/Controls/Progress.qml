@@ -31,7 +31,7 @@ C.ProgressBar {
             SequentialAnimation on x {
                 running: root.indeterminate && root.visible
                 loops: Animation.Infinite
-                NumberAnimation { from: -root.width / 3; to: root.width; duration: 900 }
+                Q.NumberAnimation { from: -root.width / 3; to: root.width; duration: 900 }
             }
         }
     }

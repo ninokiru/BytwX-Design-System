@@ -39,7 +39,7 @@ C.Dialog {
         rightPadding: root.padding
         bottomPadding: root.padding
 
-        Item { Layout.fillWidth: true }
+        Q.Item { L.Layout.fillWidth: true }
 
         Button {
             visible: root.standardButtons & C.Dialog.Ok

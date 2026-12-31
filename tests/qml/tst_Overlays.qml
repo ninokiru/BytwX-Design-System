@@ -15,10 +15,10 @@ TestCase {
     // ------------------------------------------------------------------ Menu
     Q.ListModel {
         id: menuModel
-        ListElement { label: "Open" }
-        ListElement { separator: true }
-        ListElement { label: "Delete"; destructive: true }
-        ListElement { label: "Disabled action"; enabled: false }
+        Q.ListElement { label: "Open" }
+        Q.ListElement { separator: true }
+        Q.ListElement { label: "Delete"; destructive: true }
+        Q.ListElement { label: "Disabled action"; enabled: false }
     }
 
     Menu {

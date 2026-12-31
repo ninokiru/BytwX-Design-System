@@ -26,7 +26,7 @@ C.Control {
     contentItem: Q.Row {
         spacing: 0
 
-        Repeater {
+        Q.Repeater {
             model: root.model
 
             delegate: C.ItemDelegate {

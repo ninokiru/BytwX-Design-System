@@ -84,7 +84,7 @@ C.Popup {
         close()
     }
 
-    Timer {
+    Q.Timer {
         id: hideTimer
         interval: root.timeoutMs
         onTriggered: root.dismiss()

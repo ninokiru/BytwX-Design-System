@@ -96,7 +96,7 @@ Q.Item {
         }
     }
 
-    Timer {
+    Q.Timer {
         id: hideTimer
         interval: root._holdMs
         onTriggered: osdSurface.opacity = 0

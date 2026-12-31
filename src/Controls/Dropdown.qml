@@ -83,7 +83,7 @@ C.ComboBox {
             radius: Theme.radiusMd
         }
 
-        contentItem: C.ListView {
+        contentItem: Q.ListView {
             clip: true
             implicitHeight: contentHeight
             model: root.popup.visible ? root.delegateModel : null
