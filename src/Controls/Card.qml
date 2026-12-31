@@ -25,7 +25,7 @@ Surface {
         anchors.margins: Theme.space4
         spacing: Theme.space3
 
-        Text {
+        Q.Text {
             id: titleText
             visible: text !== ""
             variant: root.titleVariant

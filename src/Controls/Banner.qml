@@ -19,7 +19,7 @@ Surface {
     radius: Theme.radiusMd
     elevation: 0
 
-    readonly property color _kindColor: {
+    readonly property Q.color _kindColor: {
         switch (kind) {
         case "success": return Theme.success
         case "warning": return Theme.warning
@@ -27,7 +27,7 @@ Surface {
         default: return Theme.info
         }
     }
-    readonly property color _kindText: {
+    readonly property Q.color _kindText: {
         switch (kind) {
         case "success": return Theme.successText
         case "warning": return Theme.warningText
@@ -35,7 +35,7 @@ Surface {
         default: return Theme.infoText
         }
     }
-    readonly property color _kindSurface: {
+    readonly property Q.color _kindSurface: {
         switch (kind) {
         case "success": return Theme.successSurface
         case "warning": return Theme.warningSurface

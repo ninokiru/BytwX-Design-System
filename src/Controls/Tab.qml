@@ -43,7 +43,7 @@ C.TabButton {
     contentItem: Q.Row {
         spacing: Theme.space1
 
-        Text {
+        Q.Text {
             id: label
             text: tab.text
             font: tab.font

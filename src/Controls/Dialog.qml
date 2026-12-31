@@ -25,7 +25,7 @@ C.Dialog {
         radius: Theme.radiusLg
     }
 
-    header: Text {
+    header: Q.Text {
         variant: "heading2"
         text: root.title
         color: Theme.textPrimary
@@ -41,37 +41,37 @@ C.Dialog {
 
         Q.Item { L.Layout.fillWidth: true }
 
-        Button {
+        C.Button {
             visible: root.standardButtons & C.Dialog.Ok
             text: qsTr("OK")
             kind: root.destructiveButton === "Ok" ? "destructive" : "filled"
             onClicked: root.click(C.Dialog.Ok)
         }
-        Button {
+        C.Button {
             visible: root.standardButtons & C.Dialog.Yes
             text: qsTr("Yes")
             kind: root.destructiveButton === "Yes" ? "destructive" : "filled"
             onClicked: root.click(C.Dialog.Yes)
         }
-        Button {
+        C.Button {
             visible: root.standardButtons & C.Dialog.Apply
             text: qsTr("Apply")
             kind: root.destructiveButton === "Apply" ? "destructive" : "outlined"
             onClicked: root.click(C.Dialog.Apply)
         }
-        Button {
+        C.Button {
             visible: root.standardButtons & C.Dialog.No
             text: qsTr("No")
             kind: "outlined"
             onClicked: root.click(C.Dialog.No)
         }
-        Button {
+        C.Button {
             visible: root.standardButtons & C.Dialog.Cancel
             text: qsTr("Cancel")
             kind: "outlined"
             onClicked: root.click(C.Dialog.Cancel)
         }
-        Button {
+        C.Button {
             visible: root.standardButtons & C.Dialog.Close
             text: qsTr("Close")
             kind: "outlined"

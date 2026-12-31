@@ -32,7 +32,7 @@ C.Popup {
         id: messageRow
         spacing: Theme.space3
 
-        Text {
+        Q.Text {
             id: messageText
             variant: "body"
             color: Theme.textPrimary
@@ -45,7 +45,7 @@ C.Popup {
             bottomPadding: Theme.space3
         }
 
-        Button {
+        C.Button {
             visible: root.actionLabel !== ""
             text: root.actionLabel
             kind: "ghost"

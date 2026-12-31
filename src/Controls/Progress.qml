@@ -28,9 +28,9 @@ C.ProgressBar {
             radius: 3
             color: Theme.accent
 
-            SequentialAnimation on x {
+            Q.SequentialAnimation on x {
                 running: root.indeterminate && root.visible
-                loops: Animation.Infinite
+                loops: Q.Animation.Infinite
                 Q.NumberAnimation { from: -root.width / 3; to: root.width; duration: 900 }
             }
         }

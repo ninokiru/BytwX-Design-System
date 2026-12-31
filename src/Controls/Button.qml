@@ -17,9 +17,9 @@ C.Button {
     font.weight: Font.Medium
 
     readonly property bool _isFilled: kind === "filled"
-    readonly property color _fill: Theme.accent
-    readonly property color _hoverFill: Theme.accentStrong
-    readonly property color _text: _isFilled
+    readonly property Q.color _fill: Theme.accent
+    readonly property Q.color _hoverFill: Theme.accentStrong
+    readonly property Q.color _text: _isFilled
         ? Theme.textOnAccent
         : (kind === "destructive" ? Theme.error : Theme.textPrimary)
 
