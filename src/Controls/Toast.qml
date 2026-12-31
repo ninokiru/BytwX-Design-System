@@ -32,7 +32,7 @@ C.Popup {
         id: messageRow
         spacing: Theme.space3
 
-        Q.Text {
+        Text {
             id: messageText
             variant: "body"
             color: Theme.textPrimary

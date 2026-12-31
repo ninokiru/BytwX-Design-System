@@ -35,9 +35,7 @@ C.Dialog {
 
     footer: L.RowLayout {
         spacing: Theme.space3
-        leftPadding: root.padding
-        rightPadding: root.padding
-        bottomPadding: root.padding
+        padding: root.padding
 
         Q.Item { L.Layout.fillWidth: true }
 
