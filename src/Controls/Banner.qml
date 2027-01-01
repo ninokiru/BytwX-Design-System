@@ -72,7 +72,7 @@ Surface {
             variant: "body"
             color: Theme.textPrimary
             wrapMode: Q.Text.WordWrap
-            Layout.fillWidth: true
+            L.Layout.fillWidth: true
         }
 
         Icon {
