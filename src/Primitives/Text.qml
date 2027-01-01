@@ -29,11 +29,11 @@ Q.Text {
         case "display":
         case "heading1":
         case "heading2":
-        case "heading3": return Font.DemiBold
+        case "heading3": return Q.Font.DemiBold
         case "bodyStrong":
         case "label":
-        case "button": return Font.Medium
-        default: return Font.Normal
+        case "button": return Q.Font.Medium
+        default: return Q.Font.Normal
         }
     }
     color: Theme.textPrimary

@@ -18,7 +18,7 @@ C.TabButton {
 
     font.family: Theme.fontFamily
     font.pixelSize: Theme.sizeBody
-    font.weight: checked ? Font.Medium : Font.Normal
+    font.weight: checked ? Q.Font.Medium : Q.Font.Normal
 
     background: Q.Rectangle {
         color: "transparent"

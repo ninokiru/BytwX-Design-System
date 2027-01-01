@@ -16,6 +16,12 @@ C.Menu {
     property alias model: instantiator.model
     signal activated(int index)
 
+    onOpened: console.log("[Menu] opened count=" + root.count
+        + " w=" + root.width + " h=" + root.height
+        + " ci.w=" + (contentItem ? contentItem.width : -1)
+        + " ci.h=" + (contentItem ? contentItem.height : -1)
+        + " ci.iw=" + (contentItem ? contentItem.implicitWidth : -1))
+
     padding: Theme.space2
     leftPadding: Theme.space2
     rightPadding: Theme.space2
@@ -107,6 +113,14 @@ C.Menu {
                 if (!item._el.separator)
                     root.activated(item.index)
             }
+
+            // TEMP debug (remove once menu tests green)
+            Component.onCompleted: console.log("[Menu] done idx=" + index
+                + " el=" + JSON.stringify(_el)
+                + " enabled=" + enabled + " visible=" + visible
+                + " w=" + width + " h=" + height)
+            onVisibleChanged: console.log("[Menu] vis idx=" + index + " -> " + visible)
+            onEnabledChanged: console.log("[Menu] ena idx=" + index + " -> " + enabled)
         }
 
         onObjectAdded: (index, object) => root.insertItem(index, object)

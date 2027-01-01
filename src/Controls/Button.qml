@@ -14,7 +14,7 @@ C.Button {
 
     font.family: Theme.fontFamily
     font.pixelSize: Theme.sizeButton
-    font.weight: Font.Medium
+    font.weight: Q.Font.Medium
 
     readonly property bool _isFilled: kind === "filled"
     readonly property Q.color _fill: Theme.accent
