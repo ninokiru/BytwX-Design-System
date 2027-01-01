@@ -40,8 +40,10 @@ qt_add_qml_module(bytwx-core
     OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/qml/BytwX/Core
     QML_FILES
         src/Core/Theme.qml
+    DEPENDENCIES
+        QtQuick
 )
-target_link_libraries(bytwx-core PUBLIC bytwx-fonts)
+target_link_libraries(bytwx-core PUBLIC bytwx-fonts Qt6::Quick)
 
 # ---------------------------------------------------------------------------
 # BytwX.Primitives — Text, Icon, Divider, Surface. Phase-2/M2.7.
@@ -60,8 +62,10 @@ qt_add_qml_module(bytwx-primitives
         src/Primitives/Surface.qml
     RESOURCES
         ${DESIGN_ICONS}
+    DEPENDENCIES
+        QtQuick
 )
-target_link_libraries(bytwx-primitives PUBLIC bytwx-coreplugin)
+target_link_libraries(bytwx-primitives PUBLIC bytwx-coreplugin Qt6::Quick)
 # ---------------------------------------------------------------------------
 # BytwX.Controls — core controls. Phase-2/M2.7 (M2.3 milestone).
 # ---------------------------------------------------------------------------
@@ -90,8 +94,13 @@ qt_add_qml_module(bytwx-controls
         src/Controls/Toast.qml
         src/Controls/Banner.qml
         src/Controls/OSD.qml
+    DEPENDENCIES
+        QtQuick
+        QtQuick.Controls
+        QtQuick.Layouts
+        BytwX.Primitives
 )
-target_link_libraries(bytwx-controls PUBLIC bytwx-primitivesplugin)
+target_link_libraries(bytwx-controls PUBLIC bytwx-primitivesplugin Qt6::Quick Qt6::QuickControls2 Qt6::QuickLayouts)
 
 # ---------------------------------------------------------------------------
 # BytwX.Layout — navigation containers. Phase-2/M2.7.
@@ -104,8 +113,13 @@ qt_add_qml_module(bytwx-layout
     QML_FILES
         src/Layout/Sidebar.qml
         src/Layout/NavigationBar.qml
+    DEPENDENCIES
+        QtQuick
+        QtQuick.Controls
+        QtQuick.Layouts
+        BytwX.Controls
 )
-target_link_libraries(bytwx-layout PUBLIC bytwx-controlsplugin)
+target_link_libraries(bytwx-layout PUBLIC bytwx-controlsplugin Qt6::Quick Qt6::QuickControls2 Qt6::QuickLayouts)
 
 # ---------------------------------------------------------------------------
 # bytwx-gallery — component gallery (dev tool, not shipped). Phase-2/M2.11.
