@@ -88,7 +88,7 @@ Q.Item {
                     height: parent.height
                     radius: 3
                     color: Theme.accent
-                    Behavior on width {
+                    Q.Behavior on width {
                         Q.NumberAnimation { duration: Theme.durationFast }
                     }
                 }
