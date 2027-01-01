@@ -24,7 +24,7 @@ Q.Item {
         label.visible = false
         barTrack.visible = true
         barTrack.value = Math.min(1, Math.max(0, level01))
-        osdSurface.opacity = 1
+        applyOpacity(1)
         hideTimer.restart()
     }
 
@@ -33,8 +33,16 @@ Q.Item {
         label.text = text
         label.visible = true
         barTrack.visible = false
-        osdSurface.opacity = 1
+        applyOpacity(1)
         hideTimer.restart()
+    }
+
+    // Show must be synchronous (OSD reflects state changes immediately);
+    // the hide path animates through the opacity Behavior (M2.8 §4).
+    function applyOpacity(value: real): void {
+        fadeBehavior.enabled = false
+        osdSurface.opacity = value
+        fadeBehavior.enabled = true
     }
 
     Surface {
@@ -48,6 +56,7 @@ Q.Item {
 
         opacity: 0
         Q.Behavior on opacity {
+            id: fadeBehavior
             Q.NumberAnimation {
                 duration: Theme.reducedMotion ? 0 : Theme.durationBase
             }

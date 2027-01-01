@@ -27,6 +27,24 @@ C.Menu {
         radius: Theme.radiusMd
     }
 
+    // Standard model-driven Menu contentItem (Qt Basic style pattern): a
+    // ListView over contentModel positions and shows the Instantiator-inserted
+    // items; implicitWidth from the widest child so the menu sizes to content.
+    contentItem: Q.ListView {
+        implicitHeight: contentHeight
+        implicitWidth: {
+            let maxWidth = 0
+            const kids = contentItem ? contentItem.children : []
+            for (let i = 0; i < kids.length; ++i)
+                maxWidth = Math.max(maxWidth, kids[i].implicitWidth)
+            return maxWidth
+        }
+        model: root.contentModel
+        interactive: root.count > 8
+        clip: true
+        spacing: 2
+    }
+
     Q.Instantiator {
         id: instantiator
 
