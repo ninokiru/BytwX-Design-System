@@ -75,19 +75,18 @@ Surface {
             Layout.fillWidth: true
         }
 
-        Q.MouseArea {
-            id: dismissArea
+        Icon {
+            id: dismissIcon
             visible: root.dismissible
-            width: 20
-            height: 20
-            cursorShape: Qt.PointingHandCursor
-            onClicked: root.dismissed()
+            name: "nav-close"
+            size: 14
+            color: root._kindText
 
-            Icon {
-                anchors.centerIn: parent
-                name: "nav-close"
-                size: 14
-                color: root._kindText
+            Q.MouseArea {
+                anchors.fill: parent
+                anchors.margins: -Theme.space2
+                cursorShape: Qt.PointingHandCursor
+                onClicked: root.dismissed()
             }
         }
     }
