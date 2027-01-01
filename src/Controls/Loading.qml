@@ -52,18 +52,18 @@ Q.Item {
             from: 0
             to: 360
             duration: 900
-            loops: Animation.Infinite
+            loops: Q.Animation.Infinite
             running: root.visible && !Theme.reducedMotion
         }
 
         Q.SequentialAnimation on opacity {
             running: root.visible && Theme.reducedMotion
-            loops: Animation.Infinite
+            loops: Q.Animation.Infinite
             Q.NumberAnimation { from: 1.0; to: 0.4; duration: 600 }
             Q.NumberAnimation { from: 0.4; to: 1.0; duration: 600 }
         }
     }
 
     onVisibleChanged: arc.requestPaint()
-    Component.onCompleted: arc.requestPaint()
+    Q.Component.onCompleted: arc.requestPaint()
 }

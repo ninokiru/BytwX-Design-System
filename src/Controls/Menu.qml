@@ -115,7 +115,7 @@ C.Menu {
             }
 
             // TEMP debug (remove once menu tests green)
-            Component.onCompleted: console.log("[Menu] done idx=" + index
+            Q.Component.onCompleted: console.log("[Menu] done idx=" + index
                 + " el=" + JSON.stringify(_el)
                 + " enabled=" + enabled + " visible=" + visible
                 + " w=" + width + " h=" + height)
