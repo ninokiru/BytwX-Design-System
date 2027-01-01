@@ -1,6 +1,7 @@
 import QtQuick as Q
 import QtQuick.Controls as C
 import BytwX.Core
+import BytwX.Primitives
 
 // BytwX.Controls.TextField (M2.7) — surface-sunken input, error slot,
 // clear button (nav-close icon).
