@@ -13,6 +13,10 @@ Q.Item {
     visible: osdSurface.opacity > 0.01
     z: 999
 
+    // Exposed for tests / consumers that need to inspect OSD internals.
+    property alias osdSurface: osdSurface
+    property alias barTrack: barTrack
+
     readonly property int _holdMs: 800
 
     function show(iconName: string, level01: real): void {

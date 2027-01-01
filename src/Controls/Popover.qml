@@ -14,6 +14,9 @@ C.Popup {
 
     padding: Theme.space4
     closePolicy: C.Popup.CloseOnEscape | C.Popup.CloseOnPressOutside
+    // Take active focus when opened so Escape reaches the popup's
+    // CloseOnEscape handling (M2.5 §5 focus-loss / Esc dismiss contract).
+    focus: true
 
     background: Surface {
         elevation: 2

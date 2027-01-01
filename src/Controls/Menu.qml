@@ -36,10 +36,18 @@ C.Menu {
             required property var modelData
             required property int index
 
-            height: modelData.separator ? 9 : 32
+            // Raw element: ListModel.get(index) returns only the keys the
+            // element defines, so omitted optional keys read as undefined.
+            // (modelData fills type defaults for missing roles, e.g. a row
+            // elsewhere defining `enabled: false` would make every row read
+            // enabled === false.) Falls back to modelData for array models.
+            readonly property var _el: root.model && root.model.get
+                                       ? root.model.get(index) : modelData
+
+            height: _el.separator ? 9 : 32
             // Disabled items stay visible with a dimmed state (M2.7 rule 3:
             // every control exposes all four states).
-            enabled: modelData.separator ? true : (modelData.enabled !== false)
+            enabled: _el.separator ? true : (_el.enabled !== false)
             opacity: enabled ? 1.0 : 0.4
 
             font.family: Theme.fontFamily
@@ -49,13 +57,13 @@ C.Menu {
 
             background: Q.Rectangle {
                 radius: Theme.radiusSm
-                color: item.hovered && item.enabled && !item.modelData.separator
+                color: item.hovered && item.enabled && !item._el.separator
                        ? Theme.interactiveHover : "transparent"
 
                 Divider {
                     anchors.centerIn: parent
                     width: parent.width
-                    visible: item.modelData.separator
+                    visible: item._el.separator
                 }
             }
 
@@ -63,22 +71,22 @@ C.Menu {
                 spacing: Theme.space2
 
                 Icon {
-                    visible: item.modelData.iconName !== undefined
-                    name: item.modelData.iconName ?? ""
+                    visible: item._el.iconName !== undefined
+                    name: item._el.iconName ?? ""
                     size: 16
-                    color: item.modelData.destructive ? Theme.error : Theme.textSecondary
+                    color: item._el.destructive ? Theme.error : Theme.textSecondary
                     anchors.verticalCenter: parent.verticalCenter
                 }
                 Text {
                     variant: "body"
-                    text: item.modelData.separator ? "" : (item.modelData.label ?? "")
-                    color: item.modelData.destructive ? Theme.error : Theme.textPrimary
+                    text: item._el.separator ? "" : (item._el.label ?? "")
+                    color: item._el.destructive ? Theme.error : Theme.textPrimary
                     verticalAlignment: Q.Text.AlignVCenter
                 }
             }
 
             onTriggered: {
-                if (!item.modelData.separator)
+                if (!item._el.separator)
                     root.activated(item.index)
             }
         }

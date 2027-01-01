@@ -24,8 +24,12 @@ Q.Item {
     Q.Image {
         id: image
         anchors.fill: parent
+        // Icons are bundled by bytwx-primitives RESOURCES with relative paths
+        // ("icons/src/*.svg"), so the qrc location is /icons/src/<name>.svg.
+        // Qt.resolvedUrl() would resolve against this QML file's directory,
+        // which is not where the resource prefix root is (M2.6).
         source: root.name !== ""
-                ? Qt.resolvedUrl("icons/src/" + root.name + ".svg") : ""
+                ? "qrc:/icons/src/" + root.name + ".svg" : ""
         sourceSize: Qt.size(root.size * 2, root.size * 2)
         fillMode: Q.Image.PreserveAspectFit
         asynchronous: true

@@ -76,4 +76,22 @@ C.Dialog {
             onClicked: root.click(C.Dialog.Close)
         }
     }
+
+    // Activate a standard button programmatically (footer buttons and tests
+    // both route through this). Accept-affirmative buttons emit accepted(),
+    // dismissive ones emit rejected(), then the dialog closes (M2.7).
+    function click(button: int): void {
+        switch (button) {
+        case C.Dialog.Ok:
+        case C.Dialog.Yes:
+        case C.Dialog.Apply:
+            root.accept()
+            break
+        case C.Dialog.Cancel:
+        case C.Dialog.No:
+        case C.Dialog.Close:
+            root.reject()
+            break
+        }
+    }
 }
