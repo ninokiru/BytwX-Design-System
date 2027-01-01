@@ -13,13 +13,15 @@ TestCase {
     when: windowShown
 
     // ------------------------------------------------------------------ Menu
-    Q.ListModel {
-        id: menuModel
-        Q.ListElement { label: "Open" }
-        Q.ListElement { separator: true }
-        Q.ListElement { label: "Delete"; destructive: true }
-        Q.ListElement { label: "Disabled action"; enabled: false }
-    }
+    // JS array model: omitted optional keys read as undefined, so
+    // `enabled: false` is distinguishable from "not set" (ListModel fills
+    // bool-role type defaults for every row, which would erase this).
+    property var menuModel: [
+        { label: "Open" },
+        { separator: true },
+        { label: "Delete", destructive: true },
+        { label: "Disabled action", enabled: false }
+    ]
 
     Menu {
         id: menu
@@ -43,7 +45,7 @@ TestCase {
 
     function test_menu_enabled_click_closes_and_activates() {
         let fired = ""
-        menu.activated.connect((index) => { fired = menu.model.get(index).label })
+        menu.activated.connect((index) => { fired = menu.model[index].label })
 
         menu.open()
         verify(menu.opened)
