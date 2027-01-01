@@ -25,7 +25,7 @@ C.Dialog {
         radius: Theme.radiusLg
     }
 
-    header: Q.Text {
+    header: Text {
         variant: "heading2"
         text: root.title
         color: Theme.textPrimary
