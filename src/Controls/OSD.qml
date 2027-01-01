@@ -43,7 +43,7 @@ Q.Item {
         color: Theme.surfaceOverlay
 
         opacity: 0
-        Behavior on opacity {
+        Q.Behavior on opacity {
             Q.NumberAnimation {
                 duration: Theme.reducedMotion ? 0 : Theme.durationBase
             }
