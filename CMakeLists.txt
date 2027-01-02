@@ -20,10 +20,10 @@ file(GLOB_RECURSE BYTWX_QML_SOURCES
     "${BYTWX_I18N_SOURCE_DIR}/*.qml"
 )
 
-# lupdate target: generates/updates .ts files from qsTr() in sources
-# Use find_program as fallback since Qt6_LUPDATE_EXECUTABLE may not be set
-find_program(QT_LUPDATE_EXECUTABLE lupdate)
-find_program(QT_LRELEASE_EXECUTABLE lrelease)
+# lupdate/lrelease: Qt6LinguistTools provides them; find_program covers minimal installs.
+# CI installs qt6-tools-dev-tools (binaries live in /usr/lib/qt6/bin, on PATH via GITHUB_PATH).
+find_program(QT_LUPDATE_EXECUTABLE lupdate HINTS /usr/lib/qt6/bin)
+find_program(QT_LRELEASE_EXECUTABLE lrelease HINTS /usr/lib/qt6/bin)
 add_custom_target(bytwx-i18n-update
     COMMAND ${QT_LUPDATE_EXECUTABLE}
         ${BYTWX_QML_SOURCES}
