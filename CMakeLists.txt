@@ -24,7 +24,9 @@ file(GLOB_RECURSE BYTWX_QML_SOURCES
 # CI installs qt6-tools-dev-tools (binaries live in /usr/lib/qt6/bin, on PATH via GITHUB_PATH).
 find_program(QT_LUPDATE_EXECUTABLE lupdate HINTS /usr/lib/qt6/bin)
 find_program(QT_LRELEASE_EXECUTABLE lrelease HINTS /usr/lib/qt6/bin)
-add_custom_target(bytwx-i18n-update
+# Namespaced target names: Design-System is consumed as a subdirectory by
+# Desktop/Applications which define their own bytwx-i18n-* targets (CMP0002).
+add_custom_target(bytwx-ds-i18n-update
     COMMAND ${QT_LUPDATE_EXECUTABLE}
         ${BYTWX_QML_SOURCES}
         -ts ${BYTWX_I18N_TS_DIR}/bytwx_${BYTWX_I18N_LANGS}.ts
@@ -33,7 +35,7 @@ add_custom_target(bytwx-i18n-update
 )
 
 # lrelease target: compiles .ts -> .qm for deployment
-add_custom_target(bytwx-i18n-release
+add_custom_target(bytwx-ds-i18n-release
     COMMAND ${QT_LRELEASE_EXECUTABLE}
         ${BYTWX_I18N_TS_DIR}/bytwx_${BYTWX_I18N_LANGS}.ts
         -qm ${CMAKE_CURRENT_BINARY_DIR}/i18n/bytwx_${BYTWX_I18N_LANGS}.qm
